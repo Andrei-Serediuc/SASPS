@@ -1,0 +1,25 @@
+[gd_scene load_steps=6 format=3 uid="uid://dk46mmhtsla8r"]
+
+[ext_resource type="Script" uid="uid://dfwmh0u5l81ef" path="res://zombie/zombie.gd" id="1_eseir"]
+[ext_resource type="PackedScene" uid="uid://dcelt763c8tqt" path="res://zombie/zombie.glb" id="1_jmu02"]
+[ext_resource type="AnimationLibrary" uid="uid://556rjsm5ns1j" path="res://zombie/zombie_idle.glb" id="2_eseir"]
+[ext_resource type="AnimationLibrary" uid="uid://doxh487a35p05" path="res://zombie/zombie_run.glb" id="3_7nqyo"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_lnshm"]
+height = 4.0
+
+[node name="Zombie" type="CharacterBody3D"]
+script = ExtResource("1_eseir")
+
+[node name="zombie" parent="." instance=ExtResource("1_jmu02")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="zombie"]
+libraries = {
+&"zombie_idle": ExtResource("2_eseir"),
+&"zombie_run": ExtResource("3_7nqyo")
+}
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.047977, 0)
+shape = SubResource("CapsuleShape3D_lnshm")
